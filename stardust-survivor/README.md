@@ -31,13 +31,13 @@
 
 <div align="center">
 
-<img src="docs/screenshots/menu.png" width="49%" alt="主菜单" />
-<img src="docs/screenshots/combat.png" width="49%" alt="95 秒实战" />
+<img src="assets/screenshots/menu.png" width="49%" alt="主菜单" />
+<img src="assets/screenshots/combat.png" width="49%" alt="95 秒实战" />
 
-<img src="docs/screenshots/army.png" width="49%" alt="正规军阶段" />
-<img src="docs/screenshots/onslaught.png" width="49%" alt="狂潮阶段" />
+<img src="assets/screenshots/army.png" width="49%" alt="正规军阶段" />
+<img src="assets/screenshots/onslaught.png" width="49%" alt="狂潮阶段" />
 
-<img src="docs/screenshots/levelup.png" width="60%" alt="升级三选一" />
+<img src="assets/screenshots/levelup.png" width="60%" alt="升级三选一" />
 
 </div>
 
@@ -128,7 +128,7 @@ python -m http.server 8080
 ├── index.html              # 整个游戏
 ├── README.md
 ├── LICENSE
-└── docs/
+└── assets/
     └── screenshots/        # README 截图
 ```
 
