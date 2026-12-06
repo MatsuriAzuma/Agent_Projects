@@ -11,11 +11,18 @@
     -webkit-tap-highlight-color: transparent;
     user-select: none; -webkit-user-select: none;
   }
-  canvas { display: block; width: 100vw; height: 100vh; cursor: default; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: default; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+  #rotate-hint { display: none; }
+  @media (orientation: portrait) and (pointer: coarse) {
+    #rotate-hint { display: flex; position: fixed; inset: 0; background: #070B14; color: #EAF6FF;
+      align-items: center; justify-content: center; z-index: 10; letter-spacing: 3px;
+      font: 600 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  }
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
+<div id="rotate-hint">请横屏游玩</div>
 <script>
 (() => {
 'use strict';
@@ -690,6 +697,8 @@ class Input {
     this.keys = new Set();
     this.axisX = 0;
     this.axisY = 0;
+    // 虚拟摇杆（触屏）：在左半屏下方按下出现，拖动控制方向
+    this.touch = { id: null, active: false, bx: 0, by: 0, x: 0, y: 0 };
     window.addEventListener('keydown', (e) => {
       const k = e.key.toLowerCase();
       if (k === 'arrowup' || k === 'arrowdown' || k === 'arrowleft' || k === 'arrowright' || k === ' ') e.preventDefault();
@@ -703,7 +712,11 @@ class Input {
       this.keys.delete(e.key.toLowerCase());
       this.refresh();
     });
-    window.addEventListener('blur', () => { this.keys.clear(); this.refresh(); });
+    window.addEventListener('blur', () => {
+      this.keys.clear();
+      this.touchEnd(this.touch.id);
+      this.refresh();
+    });
   }
   refresh() {
     let x = 0, y = 0;
@@ -712,7 +725,42 @@ class Input {
     if (this.keys.has('w') || this.keys.has('arrowup')) y -= 1;
     if (this.keys.has('s') || this.keys.has('arrowdown')) y += 1;
     if (x !== 0 && y !== 0) { x *= Math.SQRT1_2; y *= Math.SQRT1_2; }
-    this.axisX = x; this.axisY = y;
+
+    // 摇杆按下时优先用摇杆方向（带死区，推满才全速）
+    if (this.touch.active) {
+      const dx = this.touch.x - this.touch.bx;
+      const dy = this.touch.y - this.touch.by;
+      const R = 58;
+      const d = Math.hypot(dx, dy);
+      if (d > R * 0.16) {
+        const mag = Math.min(1, d / R);
+        x = (dx / d) * mag;
+        y = (dy / d) * mag;
+      } else {
+        x = 0; y = 0;
+      }
+    }
+    this.axisX = x;
+    this.axisY = y;
+  }
+  touchStart(id, x, y) {
+    this.touch.id = id;
+    this.touch.active = true;
+    this.touch.bx = x; this.touch.by = y;
+    this.touch.x = x; this.touch.y = y;
+    this.refresh();
+  }
+  touchMove(id, x, y) {
+    if (!this.touch.active || this.touch.id !== id) return;
+    this.touch.x = x; this.touch.y = y;
+    this.refresh();
+  }
+  touchEnd(id) {
+    if (!this.touch.active) return;
+    if (id != null && this.touch.id !== id) return;
+    this.touch.active = false;
+    this.touch.id = null;
+    this.refresh();
   }
 }
 
@@ -4380,26 +4428,39 @@ class Game {
     window.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => { this.lastTime = performance.now(); });
 
-    canvas.addEventListener('mousemove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      this.ui.pointer.x = e.clientX - r.left;
-      this.ui.pointer.y = e.clientY - r.top;
-    });
     canvas.addEventListener('pointerdown', (e) => {
       this.sound.ensure();
       const r = canvas.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       this.ui.pointer.x = x; this.ui.pointer.y = y;
+      // 触屏且正在游玩：左半屏下方起摇杆，其余位置仍按点击处理
+      if (e.pointerType === 'touch' && this.state === 'playing'
+          && x < this.cw * 0.58 && y > this.ch * 0.38) {
+        this.input.touchStart(e.pointerId, x, y);
+        return;
+      }
       this.onClick(x, y);
     });
     canvas.addEventListener('pointermove', (e) => {
-      if (!this.speedDrag) return;
       const r = canvas.getBoundingClientRect();
-      this.setSpeedFromX(e.clientX - r.left);
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      this.ui.pointer.x = x; this.ui.pointer.y = y;
+      if (this.input.touch.active && this.input.touch.id === e.pointerId) {
+        this.input.touchMove(e.pointerId, x, y);
+        return;
+      }
+      if (this.speedDrag) this.setSpeedFromX(x);
     });
-    canvas.addEventListener('pointerup', () => { this.speedDrag = false; });
-    window.addEventListener('pointerup', () => { this.speedDrag = false; });
+    canvas.addEventListener('pointerup', (e) => {
+      this.input.touchEnd(e.pointerId);
+      this.speedDrag = false;
+    });
+    canvas.addEventListener('pointercancel', (e) => {
+      this.input.touchEnd(e.pointerId);
+      this.speedDrag = false;
+    });
     canvas.addEventListener('pointerleave', () => { this.speedDrag = false; });
+    window.addEventListener('pointerup', (e) => { this.input.touchEnd(e.pointerId); this.speedDrag = false; });
 
     window.__GAME__ = this;  // 调试入口
     window.CONFIG = CONFIG;   // 方便在控制台直接调数值试手感
@@ -7105,6 +7166,32 @@ class Game {
 
     ctx.textBaseline = 'middle';
     this.ui.draw();
+
+    // 虚拟摇杆
+    if (this.input.touch.active) {
+      const t = this.input.touch, R = 58;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(t.bx, t.by, R, 0, TAU);
+      ctx.fillStyle = 'rgba(6,14,24,0.35)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(120,200,255,0.38)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      const dx = t.x - t.bx, dy = t.y - t.by;
+      const d = Math.hypot(dx, dy) || 1;
+      const s2 = Math.min(R, d);
+      const kx = t.bx + (dx / d) * s2;
+      const ky = t.by + (dy / d) * s2;
+      ctx.beginPath();
+      ctx.arc(kx, ky, 22, 0, TAU);
+      ctx.fillStyle = 'rgba(79,227,193,0.78)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(220,255,248,0.9)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   // 超事件的屏幕表现：酸雨 / 升温 / 极寒（可叠加，强度随层数上升）
