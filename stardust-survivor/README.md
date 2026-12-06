@@ -6,7 +6,7 @@
 
 *在被淹没之前，把自己变成一场风暴。*
 
-[![在线试玩](https://img.shields.io/badge/%E2%96%B6_%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-GitHub%20Pages-4FE3C1?style=for-the-badge)](https://MatsuriAzuma.github.io/Agent_Projects/)
+[![在线试玩](https://img.shields.io/badge/%E2%96%B6_%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-GitHub%20Pages-4FE3C1?style=for-the-badge)](https://MatsuriAzuma.github.io/Agent_Projects/stardust-survivor/)
 
 <img src="https://img.shields.io/badge/HTML5-Canvas-E34F26?logo=html5&logoColor=white" alt="HTML5 Canvas" />
 <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Dependencies" />
@@ -31,13 +31,13 @@
 
 <div align="center">
 
-<img src="assets/screenshots/menu.png" width="49%" alt="主菜单" />
-<img src="assets/screenshots/combat.png" width="49%" alt="95 秒实战" />
+<img src="stardust-survivor/assets/screenshots/menu.png" width="49%" alt="主菜单" />
+<img src="stardust-survivor/assets/screenshots/combat.png" width="49%" alt="95 秒实战" />
 
-<img src="assets/screenshots/army.png" width="49%" alt="正规军阶段" />
-<img src="assets/screenshots/onslaught.png" width="49%" alt="狂潮阶段" />
+<img src="stardust-survivor/assets/screenshots/army.png" width="49%" alt="正规军阶段" />
+<img src="stardust-survivor/assets/screenshots/onslaught.png" width="49%" alt="狂潮阶段" />
 
-<img src="assets/screenshots/levelup.png" width="60%" alt="升级三选一" />
+<img src="stardust-survivor/assets/screenshots/levelup.png" width="60%" alt="升级三选一" />
 
 </div>
 
@@ -78,7 +78,7 @@
 
 ### 在线
 
-打开 [GitHub Pages](https://MatsuriAzuma.github.io/Agent_Projects/) 直接玩。建议桌面浏览器（Chrome / Edge / Firefox），需要键盘。
+打开 [GitHub Pages](https://MatsuriAzuma.github.io/Agent_Projects/stardust-survivor/) 直接玩。建议桌面浏览器（Chrome / Edge / Firefox），需要键盘。
 
 ### 本地
 
