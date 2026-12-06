@@ -6,7 +6,7 @@
 
 *在被淹没之前，把自己变成一场风暴。*
 
-[![在线试玩](https://img.shields.io/badge/%E2%96%B6_%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-GitHub%20Pages-4FE3C1?style=for-the-badge)](https://MatsuriAzuma.github.io/stardust-survivor/)
+[![在线试玩](https://img.shields.io/badge/%E2%96%B6_%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-GitHub%20Pages-4FE3C1?style=for-the-badge)](https://MatsuriAzuma.github.io/Agent_Projects/)
 
 <img src="https://img.shields.io/badge/HTML5-Canvas-E34F26?logo=html5&logoColor=white" alt="HTML5 Canvas" />
 <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Dependencies" />
@@ -78,13 +78,13 @@
 
 ### 在线
 
-打开 [GitHub Pages](https://MatsuriAzuma.github.io/stardust-survivor/) 直接玩。建议桌面浏览器（Chrome / Edge / Firefox），需要键盘。
+打开 [GitHub Pages](https://MatsuriAzuma.github.io/Agent_Projects/) 直接玩。建议桌面浏览器（Chrome / Edge / Firefox），需要键盘。
 
 ### 本地
 
 ```bash
-git clone https://github.com/MatsuriAzuma/stardust-survivor.git
-cd stardust-survivor
+git clone https://github.com/MatsuriAzuma/Agent_Projects.git
+cd Agent_Projects
 ```
 
 直接双击 `index.html` 即可。或者起一个本地服务器：
