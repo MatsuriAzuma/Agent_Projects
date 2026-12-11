@@ -6,7 +6,7 @@
 
 单文件、零依赖的 Canvas 割草小游戏 · 支持同屏双人分屏
 
-[![PLAY NOW](https://img.shields.io/badge/%E2%96%B6_PLAY_NOW-matsuriauzuma.github.io-2f9e3d?style=for-the-badge)](https://matsuriauzuma.github.io/Mowdown/)
+[![PLAY NOW](https://img.shields.io/badge/%E2%96%B6_PLAY_NOW-matsuriauzuma.github.io-2f9e3d?style=for-the-badge)](https://MatsuriAzuma.github.io/Agent_Projects/Mowdown/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-Canvas%202D-e34c26?logo=html5&logoColor=white)
 ![Single file](https://img.shields.io/badge/single--file-index.html-brightgreen)
